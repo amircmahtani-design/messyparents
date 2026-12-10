@@ -2198,7 +2198,7 @@ function renderBookRows(){
           <div class="field"><label>Title</label><input data-f="title" type="text" value="${escS(b.title||"")}"></div>
           <div class="field"><label>Summary</label><textarea data-f="summary" rows="3">${escS(b.summary||"")}</textarea></div>
           <div class="field"><label>Status</label>${bookStatusSelect(b.status)}</div>
-          <p class="hint" style="margin:2px 0 6px">The <b>Buy now</b> button only appears on a book once its Buy link is filled in.</p>
+          <p class="hint" style="margin:2px 0 6px">The <b>Buy now</b> button only appears on a book once its Buy link is filled in. An Amazon link shows as <b>Buy on Amazon</b> and opens in a new tab.</p>
           <div style="display:flex;gap:10px">
             <div class="field" style="flex:0 0 120px"><label>Price</label>
               <input data-f="price" type="text" placeholder="$10.99" value="${escS(b.price||"")}"></div>

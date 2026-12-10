@@ -533,9 +533,17 @@ function bookCardHTML(b, img) {
      nothing. */
   const href = String(b.buy || "").trim();
   const price = esc(String(b.price || "").trim());
+  /* An Amazon link says so on the pill and opens in a new tab, so a reader
+     knows they are leaving the site and can come back to it. Any other link
+     (e.g. a Gumroad checkout, which draws its own overlay) keeps "Buy now". */
+  let host = "";
+  try { host = new URL(href).hostname.toLowerCase(); } catch (e) { host = ""; }
+  const isAmazon = /(^|\.)amazon\.(com|co\.uk|de|fr|es|it|nl|ie|com\.be|pl|se|ca|com\.au|co\.jp|in|com\.br|com\.mx|ae|sa|sg|com\.tr|eg)$|(^|\.)amzn\.(to|eu|asia)$/.test(host);
+  const label = isAmazon ? "Buy on Amazon" : "Buy now";
   const buy = /^https?:\/\//i.test(href)
     ? `<a class="book-buy" href="${esc(href)}" rel="noopener"` +
-      ` aria-label="Buy now: ${title}">Buy now${price ? ` <span class="book-buy-price">${price}</span>` : ""}</a>`
+      (isAmazon ? ` target="_blank"` : "") +
+      ` aria-label="${label}: ${title}">${label}${price ? ` <span class="book-buy-price">${price}</span>` : ""}</a>`
     : "";
   return '<article class="book-card">' +
     `<div class="book-cover">${cover}</div>` +
