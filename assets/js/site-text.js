@@ -157,7 +157,15 @@ window.SITE_TEXT = {
         default:"The guides, gathered up and made properly readable — for the nights when you would rather hold paper than a phone." },
       { key:"band.line", label:"Blue band — heading", default:"Read the guides first." },
       { key:"band.sub",  label:"Blue band — line under it", multiline:true,
-        default:"Everything in the books starts life here, free, at three minutes a piece. [Browse all guides](guides.html)." }
+        default:"Everything in the books starts life here, free, at three minutes a piece. [Browse all guides](guides.html)." },
+      { key:"notify.title",   label:"Book updates — heading", default:"Want to know when the next book is out?" },
+      { key:"notify.sub",     label:"Book updates — line under it", multiline:true,
+        default:"Leave your email and we will write when each new book lands. That is all we use it for, and you can ask us to remove it any time." },
+      { key:"notify.label",   label:"Book updates — email box label (read aloud by screen readers)", default:"Your email" },
+      { key:"notify.button",  label:"Book updates — button", default:"Tell me" },
+      { key:"notify.thanks",  label:"Book updates — thank-you message", default:"Thank you. We will let you know when the next book is out." },
+      { key:"notify.error",   label:"Book updates — message if sending fails", default:"That did not go through. Please try again in a moment." },
+      { key:"notify.privacy", label:"Book updates — privacy link", default:"How we look after your email" }
     ]
   },
 

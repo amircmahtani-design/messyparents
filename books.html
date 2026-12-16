@@ -623,6 +623,28 @@ body[data-longform] .article-inner{margin-inline:auto}
          list you manage in Studio; falls back to the built-in books offline. -->
     <div class="book-grid" id="bookGrid"><!--MPC:BOOKS:START--><article class="book-card"><div class="book-cover"><div class="book-cover-empty" aria-hidden="true"><span>Ari &amp; Papa: The First Hundred Nights</span></div></div><div class="book-body"><span class="status status--out">Out now</span><h2>Ari &amp; Papa: The First Hundred Nights</h2><p class="book-summary">The newborn stretch, told honestly. Feeding at 4am, the day-night confusion, the shift system that saves marriages, and the visitors who mean well. Short chapters, because you will be reading it one-handed.</p></div></article><article class="book-card"><div class="book-cover"><div class="book-cover-empty" aria-hidden="true"><span>Ari &amp; Papa: Everyone Says It Gets Easier</span></div></div><div class="book-body"><span class="status ">Coming soon</span><h2>Ari &amp; Papa: Everyone Says It Gets Easier</h2><p class="book-summary">Four to twelve months. Solids, the sleep changes nobody warned you about, rolling and crawling and the arrival of opinions. Includes the complete list of things we blamed on teething.</p></div></article><article class="book-card"><div class="book-cover"><div class="book-cover-empty" aria-hidden="true"><span>The Messy Parents Handbook</span></div></div><div class="book-body"><span class="status ">In progress</span><h2>The Messy Parents Handbook</h2><p class="book-summary">Every guide on this site, in order, with the red-flag lists on their own pages so you can find them fast. Designed to live next to the changing table and get covered in something.</p></div></article><!--MPC:BOOKS:END--></div>
 
+    <!-- Book updates signup. A plain Netlify form: Netlify stores each address
+         (Forms in the Netlify dashboard) and can email a notification for each
+         one. The script below sends it without leaving the page; without the
+         script the form still posts and comes back to this page. The hidden
+         "company" field is a honeypot: people never see it, bots fill it in. -->
+    <section class="notify" id="notify" aria-labelledby="notifyTitle">
+      <h2 id="notifyTitle" data-mpc-text="notify.title">Want to know when the next book is out?</h2>
+      <p class="notify-sub" data-mpc-text="notify.sub">Leave your email and we will write when each new book lands. That is all we use it for, and you can ask us to remove it any time.</p>
+      <form class="notify-form" name="book-updates" method="POST" action="/books.html?joined=1#notify" data-netlify="true" netlify-honeypot="company">
+        <input type="hidden" name="form-name" value="book-updates">
+        <p class="notify-hp" aria-hidden="true"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off"></label></p>
+        <label class="notify-label" for="notifyEmail" data-mpc-text="notify.label">Your email</label>
+        <div class="notify-row">
+          <input id="notifyEmail" type="email" name="email" required autocomplete="email" inputmode="email" placeholder="you@example.com">
+          <button type="submit" class="notify-send" data-mpc-text="notify.button">Tell me</button>
+        </div>
+        <p class="notify-status" role="status" aria-live="polite"></p>
+        <p class="notify-small"><a href="/privacy.html#book-updates" data-mpc-text="notify.privacy">How we look after your email</a></p>
+      </form>
+      <div id="notifyMsgs" hidden><span data-mpc-text="notify.thanks">Thank you. We will let you know when the next book is out.</span><span data-mpc-text="notify.error">That did not go through. Please try again in a moment.</span></div>
+    </section>
+
     <!-- No inline margin here: on phones the couple illustration deliberately
          overhangs the top of the band, and the clearance it needs is set in
          style.css. An inline margin-top overrides that and the heads end up
@@ -652,6 +674,24 @@ body[data-longform] .article-inner{margin-inline:auto}
   </div>
 </footer>
 
+<script>
+/* Book updates: send the form in the background and say thank you in place. */
+(function(){
+  var f=document.querySelector('.notify-form'); if(!f) return;
+  var st=f.querySelector('.notify-status'), msgs=document.getElementById('notifyMsgs');
+  function msg(i){ var s=msgs&&msgs.querySelectorAll('span')[i]; return s?s.textContent:''; }
+  if(/[?&]joined=1/.test(location.search)){ st.textContent=msg(0); f.classList.add('is-done'); }
+  f.addEventListener('submit',function(e){
+    if(!window.fetch||!window.URLSearchParams) return;
+    e.preventDefault();
+    var b=f.querySelector('.notify-send'); b.setAttribute('aria-busy','true'); b.disabled=true; st.textContent='';
+    fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()})
+      .then(function(r){ if(!r.ok) throw 0; f.reset(); f.classList.add('is-done'); st.textContent=msg(0); })
+      .catch(function(){ st.textContent=msg(1); })
+      .then(function(){ b.removeAttribute('aria-busy'); b.disabled=false; });
+  });
+})();
+</script>
 <script src="assets/js/mpc-runtime.js?v=ddb2e640fa" defer></script>
 
 <!-- Gumroad overlay. Books are sold through Gumroad, which stays the merchant

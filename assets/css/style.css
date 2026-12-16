@@ -724,6 +724,38 @@ html.js .band-art img.is-in{animation:illus-in .42s cubic-bezier(.2,.7,.3,1) bot
 .book-card .status--in-production{background:var(--yellow);color:#4a3a00}
 .book-card .status--in-progress{background:var(--tape-fill);color:#6b4e0f}
 
+/* Book updates signup (books.html). Centred under the book cards: a short
+   heading, one line, then the email box and its button on one row, which
+   wrap to two full-width rows on a phone. 16px+ input so iOS never zooms. */
+.notify{margin:clamp(34px,5vw,56px) auto 0;max-width:640px;text-align:center}
+.notify h2{font-family:var(--display);font-weight:700;font-size:clamp(1.45rem,1.2rem + 1vw,1.9rem);
+  line-height:1.15;margin:0;text-wrap:balance}
+.notify-sub{font-family:var(--hand);font-size:1.18rem;line-height:1.45;color:var(--ink-70);
+  margin:8px auto 0;max-width:52ch;text-wrap:balance}
+.notify-form{margin-top:18px}
+.notify-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.notify-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;margin:0}
+.notify-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.notify-row input{flex:1 1 260px;min-width:0;max-width:380px;min-height:48px;box-sizing:border-box;
+  font:400 max(16px,1rem)/1.2 var(--body);color:var(--ink);background:var(--card);
+  border:1.6px solid var(--line-soft);border-radius:999px;padding:0 20px}
+.notify-row input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-wash)}
+.notify-send{flex:0 0 auto;min-height:48px;padding:0 28px;border:0;border-radius:999px;cursor:pointer;
+  font:700 1.02rem/1 var(--display);color:#fff;background:var(--blue);white-space:nowrap;
+  transition:background-color .3s ease,transform .18s ease}
+@media (hover:hover) and (pointer:fine){.notify-send:hover{background:var(--blue-dark)}}
+.notify-send:active{transform:scale(.97)}
+.notify-send:focus-visible{outline:3px solid var(--blue-dark);outline-offset:3px}
+.notify-send[aria-busy="true"]{opacity:.7;cursor:progress}
+.notify-status{min-height:1.4em;margin:10px auto 0;font-family:var(--hand);font-size:1.15rem;color:var(--ink)}
+.notify-form.is-done .notify-row{display:none}
+.notify-small{margin:2px 0 0;font-size:.9rem}
+.notify-small a{color:var(--ink-70);text-underline-offset:2px}
+@media (max-width:520px){
+  .notify-row input,.notify-send{flex:1 1 100%;max-width:none}
+}
+@media (prefers-reduced-motion:reduce){.notify-send{transition:none}.notify-send:active{transform:none}}
+
 
 
 
